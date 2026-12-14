@@ -1,174 +1,166 @@
-﻿/**
+/**
  * Single source of truth for all portfolio content.
  * Rendered by the site AND serialized into the agent's grounding context,
  * so the pages and the AI never drift apart.
  */
 
+export type ProjectSlug = "argus" | "nebula-ai" | "atlas-ai" | "testmatrix-ai";
+
+export type SkillItem = {
+  name: string;
+  in?: readonly ProjectSlug[];
+  note?: string;
+};
+
+export type SkillGroup = {
+  group: string;
+  items: readonly SkillItem[];
+};
+
+const skills: readonly SkillGroup[] = [
+  {
+    group: "Generative AI",
+    items: [
+      { name: "LLMs", in: ["argus", "nebula-ai", "atlas-ai", "testmatrix-ai"] },
+      { name: "Retrieval-Augmented Generation (RAG)", in: ["nebula-ai"] },
+      { name: "AI Agents", in: ["nebula-ai"] },
+      { name: "Multi-Agent Systems", in: ["nebula-ai"] },
+      { name: "LangGraph", in: ["nebula-ai"] },
+      { name: "LangChain", in: ["nebula-ai"] },
+      { name: "Model Context Protocol (MCP)" },
+      { name: "Prompt Engineering", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "Tool Calling", in: ["nebula-ai"] },
+      { name: "Structured Outputs", in: ["testmatrix-ai"] },
+      { name: "Multimodal AI", in: ["nebula-ai"] },
+      { name: "Speech-to-Text", in: ["nebula-ai"] },
+      { name: "Text-to-Speech", in: ["nebula-ai"] },
+    ],
+  },
+  {
+    group: "Retrieval",
+    items: [
+      { name: "Vector Databases (Qdrant)", in: ["nebula-ai"] },
+      { name: "Semantic Search", in: ["nebula-ai"] },
+      { name: "Hybrid Search", in: ["nebula-ai"] },
+      { name: "BM25", in: ["nebula-ai"] },
+      { name: "BGE-M3 Embeddings", in: ["nebula-ai"] },
+      { name: "Reciprocal Rank Fusion", in: ["nebula-ai"] },
+      { name: "Reranking", in: ["nebula-ai"] },
+      { name: "Chunking", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "Document Parsing", in: ["atlas-ai", "nebula-ai"] },
+      { name: "OCR", in: ["nebula-ai"] },
+    ],
+  },
+  {
+    group: "Evaluation",
+    items: [
+      { name: "LLM Evaluation", in: ["testmatrix-ai"] },
+      { name: "Hallucination Detection", in: ["testmatrix-ai"] },
+      { name: "Guardrails", in: ["testmatrix-ai"] },
+      { name: "Human-in-the-Loop Review", in: ["testmatrix-ai"] },
+    ],
+  },
+  {
+    group: "Languages & Backend",
+    items: [
+      { name: "Python", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "C", in: ["argus"] },
+      { name: "JavaScript" },
+      { name: "SQL" },
+      { name: "FastAPI", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "REST APIs", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "Async Programming", in: ["nebula-ai"] },
+      { name: "Pydantic", in: ["nebula-ai", "testmatrix-ai"] },
+      { name: "SQLAlchemy", in: ["nebula-ai"] },
+      { name: "WebSockets", in: ["nebula-ai"] },
+      { name: "PostgreSQL", in: ["nebula-ai"] },
+      { name: "Redis" },
+      { name: "Firebase" },
+      { name: "React", in: ["nebula-ai", "testmatrix-ai"] },
+    ],
+  },
+  {
+    group: "Tools",
+    items: [
+      { name: "Docker", in: ["nebula-ai"] },
+      { name: "CI/CD" },
+      { name: "pytest", in: ["nebula-ai"] },
+      { name: "Ollama", in: ["nebula-ai"] },
+      { name: "Amazon Bedrock", in: ["testmatrix-ai"] },
+      { name: "AWS", in: ["testmatrix-ai"] },
+      { name: "Linux", in: ["nebula-ai"] },
+      { name: "Nginx", in: ["nebula-ai"] },
+      { name: "Git" },
+      { name: "Claude Code", note: "used to build this portfolio" },
+    ],
+  },
+];
+
 export const profile = {
   name: "Kaustubh Watane",
-  role: "AI/LLM Engineer",
+  role: "AI Engineer",
   company: "GE HealthCare",
   location: "Bengaluru, India",
   email: "watanekaustubh@gmail.com",
-  phone: "+91 94210 27834",
+  phone: "+91 9421027834",
   linkedin: "https://www.linkedin.com/in/kaustubh-watane-6135b41a3",
   github: "https://github.com/kaustubh812",
   resumeFile: "/resume.pdf",
   headline: "I build AI that ships — and stays shipped.",
   subline:
-    "RAG, agentic and voice systems in production at GE HealthCare. Three shipped in 10 months, solo, on a regulated medical-device network.",
+    "Building and owning production, on-premise GenAI systems at GE HealthCare — RAG, LangGraph and local-LLM tools for specs, verification and code understanding.",
   summary:
-    "AI Engineer at GE HealthCare who shipped three production AI systems in 10 months — solo, on a regulated medical-device network. The agentic AI workspace was adopted by over 50% of the engineering team and drove 30%+ efficiency gains. Full-stack ownership across architecture, backend, frontend, and deployment.",
+    "AI Engineer at GE HealthCare building and owning three production, on-premise GenAI systems on a regulated medical-device network. Delivers RAG, LangGraph and local-LLM tools that engineering teams rely on for specs, verification and code understanding. Full-stack ownership across architecture, backend, frontend, and deployment.",
   philosophy:
-    "All three GE HealthCare systems share one engineering practice: fully offline on local hardware (Qdrant, Ollama, BGE-M3, LangGraph as a consistent stack, so one corpus and one model upgrade serves all three), and layered defenses that never single-shot-trust an LLM — cheap deterministic gates run before expensive LLM judges, and the expensive calls only happen after the cheap checks pass. Fail-fast, auditable, built for zero-touch teammate deployment.",
+    "Across GE HealthCare's regulated medical-device network, the core architecture pairs on-premise local-LLM and vector infrastructure (Ollama, Qdrant, BGE-M3, LangGraph) with layered deterministic checks, document-grounded retrieval, and approved-service integration (Amazon Bedrock on TestMatrix AI) — running cheap rule checks before LLM calls and backing every workflow with validation, RBAC, audit logs, and human-in-the-loop review.",
   seeking:
     "Open to IC roles on strong AI/GenAI teams — owning a retrieval system, generation pipeline or agent platform end-to-end (architecture, eval harness, roadmap). Bengaluru, or remote/hybrid within India. The work he wants is the unglamorous half of applied AI: retrieval failure modes, structured-output reliability, layered hallucination defense, eval-first iteration.",
   about: [
-    "I'm an AI/LLM engineer at GE HealthCare with full-stack ownership across architecture, backend, frontend and deployment. I design secure, on-premise RAG and agentic systems that run fully offline on regulated medical-device networks — no cloud APIs, no shortcuts.",
-    "My work centres on retrieval done right — hybrid search, reranking, source-grounded answers — plus real-time voice agents and multi-agent orchestration. I care about the unglamorous parts: eval pipelines, latency budgets, audit logging, and output that enters review ready to approve, not ready to fix.",
-    "Before AI I studied Electronics & Telecommunication engineering and completed a PG diploma in Embedded Systems at CDAC ACTS Pune — which is why I'm comfortable all the way down the stack, from GPU inference servers to the hardware the documents describe.",
+    "I'm an AI Engineer at GE HealthCare building and owning production, on-premise GenAI systems on a regulated medical-device network — covering local-LLM code intelligence, hybrid-search RAG workspaces, document automation, and medical-device verification tooling.",
+    "My work centres on retrieval done right — hybrid search with BM25 and BGE-M3 in Qdrant, reciprocal rank fusion, reranking, and source-grounded answers — alongside LangGraph and LangChain orchestration, voice workflows, hallucination detection, guardrails, and human-in-the-loop review.",
+    "Before focusing on Generative AI, I completed a B.Tech in Electronics and Telecommunication (Government College of Engineering, Karad) and a PG Diploma in Embedded Systems Design at C-DAC ACTS, Pune — which gives me fluency all the way down the stack, from GPU inference and backend APIs to C/C++ codebases and medical-device systems.",
   ],
   stats: [
-    { value: "3", label: "production AI systems shipped at GE HealthCare" },
-    { value: "10", label: "months, solo, end-to-end" },
+    { value: "3", label: "production, on-premise GenAI systems at GE HealthCare" },
     { value: "50%+", label: "engineering-team adoption of Nebula AI" },
-    { value: "500+", label: "users on my indie app, Luna AI" },
+    { value: "30%+", label: "measured efficiency gain on Nebula AI" },
+    { value: "<1s", label: "voice-agent response latency" },
   ],
   experience: [
     {
       role: "AI Engineer (Trainee)",
       company: "GE HealthCare",
-      location: "Bengaluru",
-      period: "Aug 2025 — Present",
+      location: "Bengaluru, India",
+      period: "Aug. 2025 — Present",
       summary:
-        "Sole engineer designing, building and deploying three production AI systems (Nebula AI, TestMatrix AI, Atlas AI) on a secure, offline, regulated medical-device network.",
+        "Building and owning GenAI systems on a regulated medical-device network: Argus (AI code intelligence for C/C++), Nebula AI (enterprise RAG and voice workspace), Atlas (document automation and section-by-section migration), and TestMatrix AI (IEC 62304 / FDA 21 CFR Part 820 test case generation).",
     },
   ],
   education: [
     {
-      degree: "PG Diploma in Embedded Systems and Design",
-      school: "CDAC ACTS, Pune",
-      period: "Aug 2024 — Mar 2025",
+      degree: "PG Diploma in Embedded Systems Design",
+      school: "C-DAC ACTS, Pune",
+      period: "Aug. 2024 — Mar. 2025",
       note: "Grade A",
     },
     {
-      degree: "B.E. Electronics & Telecommunication",
+      degree: "B.Tech, Electronics and Telecommunication",
       school: "Government College of Engineering, Karad",
-      period: "2019 — 2023",
-      note: "CGPA 7.83/10",
+      period: "Jun. 2019 — Jun. 2023",
+      note: "CGPA: 7.83/10",
     },
   ],
   certifications: [
     {
-      name: "Building AI Products: Architecture and Orchestration",
+      name: "Building AI Products: Architecture and Orchestration Professional Certificate",
       focus: "AI system architecture · agent orchestration · LLM application design",
     },
     {
-      name: "Microsoft Azure AI Essentials",
+      name: "Microsoft Azure AI Essentials Professional Certificate",
       focus: "Azure AI services · cloud AI/ML deployment · responsible AI",
     },
-    {
-      name: "Docker Foundations",
-      focus: "Containerization · Docker Compose · image optimization",
-    },
   ],
-  skills: [
-    {
-      group: "AI / LLM",
-      items: [
-        { name: "RAG", in: ["nebula-ai", "atlas-ai"] },
-        { name: "Agentic AI", in: ["nebula-ai"] },
-        { name: "Multi-agent systems", in: ["nebula-ai", "atlas-ai"] },
-        { name: "LangGraph", in: ["nebula-ai"] },
-        { name: "LangChain", in: ["nebula-ai"] },
-        {
-          name: "Prompt engineering",
-          in: ["nebula-ai", "testmatrix-ai", "atlas-ai"],
-        },
-        { name: "Tool calling", in: ["nebula-ai"] },
-        { name: "Embeddings", in: ["nebula-ai", "atlas-ai"] },
-        { name: "Hybrid search (BM25 + dense)", in: ["nebula-ai"] },
-        { name: "Reranking", in: ["nebula-ai"] },
-        { name: "Cross-encoders", in: ["nebula-ai"] },
-        { name: "Document parsing / OCR", in: ["atlas-ai"] },
-        { name: "Evals", in: ["testmatrix-ai"] },
-        {
-          name: "AI system architecture & orchestration",
-          in: ["nebula-ai", "atlas-ai"],
-          note: "certified — Building AI Products: Architecture and Orchestration",
-        },
-      ],
-    },
-    {
-      group: "Voice AI",
-      items: [
-        { name: "Speech-to-text", in: ["nebula-ai", "luna-ai"] },
-        { name: "Text-to-speech", in: ["nebula-ai", "luna-ai"] },
-        { name: "Voice activity detection", in: ["nebula-ai"] },
-        { name: "Real-time streaming", in: ["nebula-ai"] },
-        { name: "WebSockets", in: ["nebula-ai"] },
-        { name: "Sub-second latency pipelines", in: ["nebula-ai"] },
-      ],
-    },
-    {
-      group: "Backend",
-      items: [
-        {
-          name: "Python",
-          in: ["nebula-ai", "testmatrix-ai", "atlas-ai", "luna-ai", "netra-ai"],
-        },
-        { name: "FastAPI", in: ["nebula-ai", "luna-ai", "netra-ai"] },
-        { name: "SQLAlchemy", in: ["nebula-ai", "luna-ai"] },
-        { name: "Alembic", in: ["nebula-ai"] },
-        { name: "Pydantic", in: ["nebula-ai", "luna-ai"] },
-        { name: "Node.js" },
-        { name: "PostgreSQL", in: ["nebula-ai", "luna-ai"] },
-        { name: "Qdrant", in: ["nebula-ai"] },
-        { name: "REST APIs", in: ["luna-ai", "netra-ai"] },
-      ],
-    },
-    {
-      group: "Frontend / Mobile",
-      items: [
-        { name: "TypeScript", in: ["nebula-ai", "netra-ai"], note: "and this very website" },
-        { name: "React", in: ["nebula-ai"] },
-        { name: "React Native", in: ["luna-ai"] },
-        { name: "Expo", in: ["luna-ai"] },
-        { name: "Flutter" },
-        { name: "Next.js", in: ["netra-ai"], note: "and this very website" },
-        { name: "Three.js / WebGL", note: "this very website" },
-      ],
-    },
-    {
-      group: "Deployment / LLMOps",
-      items: [
-        {
-          name: "Docker",
-          in: ["nebula-ai"],
-          note: "certified — Docker Foundations",
-        },
-        { name: "Nginx", in: ["nebula-ai"] },
-        { name: "Ollama", in: ["nebula-ai"] },
-        { name: "Linux", in: ["nebula-ai"] },
-        { name: "On-premise inference", in: ["nebula-ai"] },
-        {
-          name: "Azure AI services",
-          note: "certified — Microsoft Azure AI Essentials",
-        },
-        {
-          name: "Cloud AI/ML deployment",
-          note: "certified — Microsoft Azure AI Essentials",
-        },
-        {
-          name: "Responsible AI",
-          note: "certified — Microsoft Azure AI Essentials",
-        },
-        { name: "Vercel", note: "this very website" },
-        { name: "Render", in: ["luna-ai"] },
-        { name: "Git" },
-      ],
-    },
-  ],
+  skills,
 } as const;
 
 export type DiagramLane = {
@@ -177,7 +169,7 @@ export type DiagramLane = {
 };
 
 export type Project = {
-  slug: string;
+  slug: ProjectSlug;
   index: string;
   org: "GE HealthCare" | "Personal";
   confidential: boolean;
@@ -200,17 +192,99 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "nebula-ai",
+    slug: "argus",
     index: "01",
+    org: "GE HealthCare",
+    confidential: true,
+    title: "Argus",
+    tagline: "AI code intelligence for C/C++ codebases on local LLMs",
+    description:
+      "Desktop AI code-intelligence app for regulated C/C++ engineering teams — combining natural-language querying on local LLMs, architecture visualization, static analysis, and source diff comparison in one tool.",
+    period: "Aug. 2025 — present",
+    role: "AI Engineer — GE HealthCare",
+    stack: ["C/C++", "Local LLMs", "Static Analysis", "Codebase Visualization"],
+    metrics: [
+      { value: "C / C++", label: "natural-language codebase querying" },
+      { value: "Local LLMs", label: "on-premise desktop inference" },
+      { value: "All-in-one", label: "query, architecture, static analysis & diff" },
+    ],
+    problem:
+      "Understanding large C/C++ codebases on a regulated medical-device network normally requires switching across separate search, architecture diagramming, static analysis, and diff-review tools — while external cloud coding assistants cannot touch proprietary source.",
+    approach: [
+      "Enabled engineers to query C/C++ codebases in natural language through a desktop application powered by local LLMs.",
+      "Made overall system structure visible with codebase visualization and architecture views.",
+      "Brought static analysis directly into the same application, removing the need to switch between separate tools.",
+      "Streamlined review of changes between source versions with built-in diff comparison.",
+    ],
+    diagram: {
+      title: "Unified C/C++ code-intelligence desktop workflow on local LLMs",
+      lanes: [
+        {
+          title: "Codebase",
+          nodes: [
+            { label: "C/C++ source", sub: "multiple versions" },
+            { label: "Static analysis", sub: "integrated checks" },
+          ],
+        },
+        {
+          title: "Inspect",
+          nodes: [
+            { label: "Architecture views", sub: "system structure visualization" },
+            { label: "Diff comparison", sub: "source version changes" },
+          ],
+        },
+        {
+          title: "Reason",
+          nodes: [{ label: "Local LLMs", sub: "on-premise inference" }],
+        },
+        {
+          title: "Deliver",
+          nodes: [
+            { label: "Desktop app", sub: "natural-language Q&A + analysis" },
+          ],
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Local LLMs inside a desktop application",
+        body: "Running inference on local LLMs keeps proprietary C/C++ medical-device code on-premise while giving engineers fast natural-language codebase exploration.",
+      },
+      {
+        title: "One workspace instead of separate tools",
+        body: "Bringing static analysis, codebase visualization, architecture views, and diff comparison into the same app as natural-language querying eliminates context switching during code investigation and review.",
+      },
+    ],
+    outcomes: [
+      "Enabled engineers to query C/C++ codebases in natural language on local LLMs.",
+      "Unified architecture visualization, static analysis, and source diff comparison inside one desktop app.",
+    ],
+    agentNotes: [
+      "Argus is an AI Code Intelligence desktop application at GE HealthCare focused on C/C++ codebases and local LLMs.",
+      "Core capabilities: natural-language querying of C/C++ codebases on local LLMs, codebase visualization and architecture views, integrated static analysis in the same app (removing tool switching), and diff comparison across source versions.",
+    ],
+  },
+  {
+    slug: "nebula-ai",
+    index: "02",
     org: "GE HealthCare",
     confidential: true,
     title: "Nebula AI",
     tagline: "A secure, on-premise enterprise AI workspace",
     description:
-      "On-premise RAG assistant grown into a full AI workspace — hybrid search with reranking, a sub-second voice agent, a Code Studio, smart notes and an admin panel. Adopted by 50%+ of the engineering team.",
-    period: "2025 — present",
+      "On-premise RAG assistant grown into a full enterprise AI workspace — hybrid search (BM25 + BGE-M3 in Qdrant) with rank fusion and reranking, voice-driven LangGraph/LangChain workflows, RBAC, and audit logs. Adopted by 50%+ of the engineering team.",
+    period: "Aug. 2025 — present",
     role: "Sole engineer — architecture, backend, frontend, deployment",
-    stack: ["FastAPI", "PostgreSQL", "Qdrant", "Ollama", "LangGraph", "React"],
+    stack: [
+      "RAG",
+      "LangGraph",
+      "LangChain",
+      "Qdrant",
+      "FastAPI",
+      "React",
+      "Ollama",
+      "PostgreSQL",
+    ],
     metrics: [
       { value: "50%+", label: "engineering-team adoption" },
       { value: "30%+", label: "measured efficiency gain" },
@@ -218,143 +292,70 @@ export const projects: Project[] = [
       { value: "100%", label: "on-premise — zero cloud calls" },
     ],
     problem:
-      "GE HealthCare engineers needed to query thousands of internal documents — specs, procedures, standards — on a regulated medical-device network where no data may leave the premises. No ChatGPT, no cloud APIs, no exceptions. Answers had to be accurate and traceable to their sources, because in a medical-device context a plausible-but-wrong answer is worse than no answer.",
+      "GE HealthCare engineers needed a single assistant to query internal specs, procedures, and standards on a regulated medical-device network where no data may leave the premises. Answers had to handle exact part numbers accurately and trace cleanly back to source links, with enterprise access controls and traceability.",
     approach: [
-      "Built the retrieval layer first: hybrid search combining BM25 keyword matching with dense embeddings in Qdrant, fused and passed through a cross-encoder reranker so only genuinely relevant chunks reach the LLM.",
-      "Every answer is source-grounded — claims link back to the exact document passages they came from, so engineers can verify instead of trust.",
-      "Added a real-time voice agent (STT → agent → TTS, streaming end-to-end over WebSockets) that creates tasks, notes and calendar events hands-free at sub-1-second response latency.",
-      "Expanded into a full workspace: a Code Studio for AI-generated code, smart notes with auto-filled templates, and an admin panel with role-based access control and audit logging — the features that turn a demo into a tool a regulated team is allowed to adopt.",
+      "Gave teams a single on-premise RAG assistant answering from internal specifications, with direct source links on claims.",
+      "Improved part-number and technical identifier retrieval using hybrid search (BM25 + BGE-M3 embeddings in Qdrant), reciprocal rank fusion, and cross-encoder reranking.",
+      "Enabled voice-driven task and event creation by orchestrating LangGraph and LangChain workflows with sub-second streaming voice latency.",
+      "Secured enterprise usage with role-based access controls (RBAC) and audit logs for full activity traceability.",
     ],
     diagram: {
-      title: "Retrieval pipeline — every answer traceable to its source",
+      title: "Retrieval & agentic workflow — grounded answers with RBAC and audit logs",
       lanes: [
         {
           title: "Ingest",
           nodes: [
-            { label: "Internal documents", sub: "specs · procedures · standards" },
+            { label: "Internal specs", sub: "procedures · standards" },
             { label: "Parse + chunk", sub: "structure-aware splitting" },
           ],
         },
         {
           title: "Index",
           nodes: [
-            { label: "Dense embeddings", sub: "Qdrant vector store" },
-            { label: "BM25 index", sub: "keyword recall" },
+            { label: "BGE-M3 in Qdrant", sub: "dense vector recall" },
+            { label: "BM25 index", sub: "exact part-number recall" },
           ],
         },
         {
-          title: "Retrieve",
+          title: "Retrieve & Orchestrate",
           nodes: [
-            { label: "Hybrid fusion", sub: "dense + sparse candidates" },
-            { label: "Cross-encoder rerank", sub: "precision pass" },
+            { label: "Rank fusion + reranking", sub: "RRF + cross-encoder" },
+            { label: "LangGraph & LangChain", sub: "voice tasks & event workflows" },
           ],
         },
         {
-          title: "Answer",
+          title: "Serve & Govern",
           nodes: [
-            { label: "On-prem LLM", sub: "Ollama, offline" },
-            { label: "Grounded answer", sub: "citations to source passages" },
+            { label: "On-prem LLM (Ollama)", sub: "source-linked answers" },
+            { label: "RBAC + audit logs", sub: "full activity traceability" },
           ],
         },
       ],
     },
     decisions: [
       {
-        title: "Hybrid search over pure vector search",
-        body: "Engineering documents are full of part numbers, standard IDs and acronyms that dense embeddings blur together. BM25 catches exact identifiers; embeddings catch meaning. Fusing both, then reranking with a cross-encoder, raised answer precision enough that engineers started trusting the tool — which is what adoption actually hinges on.",
+        title: "Hybrid search (BM25 + BGE-M3) with rank fusion and reranking",
+        body: "Engineering specs are dense with part numbers, standard IDs, and acronyms that pure dense embeddings blur together. Pairing BM25 sparse matching with BGE-M3 dense vectors in Qdrant, fusing via reciprocal rank fusion, and scoring with a reranker improved part-number retrieval and earned team trust.",
       },
       {
         title: "Everything on-premise",
-        body: "The network is air-gapped from cloud AI by policy. Inference runs on local GPUs via Ollama, embeddings are computed in-house, and the whole stack deploys with Docker behind Nginx. The constraint shaped the architecture — and proving AI works fully offline became the project's defining feature.",
+        body: "Inference runs on local GPUs via Ollama, embeddings run in-house, and the stack deploys with Docker behind Nginx on the corporate LAN — keeping internal specifications strictly on-premise.",
       },
       {
-        title: "Voice as a first-class interface",
-        body: "Streaming STT and TTS with careful pipeline overlap keeps perceived latency under a second — the threshold where voice stops feeling like a gimmick and starts being faster than typing.",
+        title: "Voice workflows plus RBAC & audit logging",
+        body: "Orchestrating LangGraph and LangChain workflows enabled voice-driven task and event creation under a second of latency, while role-based access controls and audit logs satisfied regulated-team governance requirements.",
       },
     ],
     outcomes: [
       "Adopted by over 50% of the engineering team, with a measured 30%+ efficiency improvement.",
-      "Grew from a RAG assistant into the team's default AI workspace — chat, voice, code generation, notes and admin controls.",
-      "Owned end-to-end by one engineer: architecture, backend, frontend, deployment and operations.",
+      "Delivered a single on-premise RAG assistant with source links, improved part-number retrieval, voice-driven task/event workflows, RBAC, and full audit traceability.",
+      "Owned end-to-end across architecture, FastAPI backend, React frontend, and Docker/Nginx deployment.",
     ],
     agentNotes: [
       "Multimodal inputs: text, voice and vision. Voice transcription runs on faster-whisper locally; images are understood via llama3.2-vision plus EasyOCR; documents are parsed structure-aware with Docling.",
-      "Retrieval detail: BM25 sparse and BGE-M3 dense results are fused with reciprocal rank fusion, then re-scored by a bge-reranker-v2-m3 cross-encoder with separately calibrated accept thresholds for prose versus tables.",
-      "Local inference via Ollama (qwen2.5 family). Around 100 unit tests plus red-team scripts. Served to the team over the corporate LAN through Nginx with TLS, designed for zero-touch teammate onboarding.",
-      "Production hardening: a streaming loop detector that kills pathological generation, a phantom-citation stripper that removes references the model invented, and cancel-safe persistence so closing a tab mid-answer never corrupts a conversation thread.",
-    ],
-  },
-  {
-    slug: "testmatrix-ai",
-    index: "02",
-    org: "GE HealthCare",
-    confidential: true,
-    title: "TestMatrix AI",
-    tagline: "Compliance-grade V&V test generation for medical devices",
-    description:
-      "Auto-generates IEC 62304 / FDA 21 CFR 820-compliant test cases for medical-device hardware. A layered quality pipeline runs cheap deterministic checks before expensive AI calls — output enters human review ready to approve, not ready to fix.",
-    period: "2025 — present",
-    role: "Sole engineer — pipeline design, prompt system, validation layers",
-    stack: ["Python", "LLM pipeline", "IEC 62304", "FDA 21 CFR 820"],
-    metrics: [
-      { value: "IEC 62304", label: "compliant output format" },
-      { value: "Layered", label: "cheap checks before expensive AI calls" },
-      { value: "Review-ready", label: "approve, don't fix" },
-    ],
-    problem:
-      "Verification & validation for medical-device hardware demands exhaustive, precisely formatted test cases under IEC 62304 and FDA 21 CFR 820. Writing them by hand is slow, and naive LLM generation produces output that looks right but fails review — which costs more time than it saves.",
-    approach: [
-      "Designed a layered quality pipeline: deterministic structural checks, format validators and consistency rules all run before any expensive LLM call, and every generation passes through the same gates on the way out.",
-      "Encoded the compliance format into the generation contract itself, so the model is constrained toward valid output rather than corrected after the fact.",
-      "Optimized for the true bottleneck — human review time. The goal is output that reviewers approve, not output that reviewers repair.",
-    ],
-    diagram: {
-      title: "Layered quality pipeline — cheap gates before expensive calls",
-      lanes: [
-        {
-          title: "Input",
-          nodes: [{ label: "Hardware requirements", sub: "device specs" }],
-        },
-        {
-          title: "Gate 1 · cheap",
-          nodes: [
-            { label: "Structural checks", sub: "deterministic, instant" },
-            { label: "Format validators", sub: "schema + rules" },
-          ],
-        },
-        {
-          title: "Gate 2 · expensive",
-          nodes: [{ label: "LLM generation", sub: "compliance-constrained" }],
-        },
-        {
-          title: "Output",
-          nodes: [
-            { label: "Post-validation", sub: "same gates, outbound" },
-            { label: "Review-ready test cases", sub: "IEC 62304 / 21 CFR 820" },
-          ],
-        },
-      ],
-    },
-    decisions: [
-      {
-        title: "Cheap checks always run first",
-        body: "LLM calls are the most expensive and least predictable stage, so everything deterministic — structure, schema, naming, traceability rules — runs before and after them. Bad inputs never reach the model; bad outputs never reach a human.",
-      },
-      {
-        title: "Optimize for review time, not generation time",
-        body: "In a regulated process the human reviewer is the scarce resource. A system that generates 10x faster but needs correction loses to one that generates review-ready output every time.",
-      },
-    ],
-    outcomes: [
-      "Test cases enter human review ready to approve rather than ready to fix.",
-      "Consistent, compliant output format across runs — the property regulated teams actually need from AI tooling.",
-    ],
-    agentNotes: [
-      "The layered defense pipeline, ordered by cost: a deterministic lexical hallucination filter (identifier tokens in generated steps must appear in retrieved context; a suppression list keeps domain verbs like verify/measure from false-positiving; the overlap threshold of 0.88 was tuned empirically) → a two-call LLM verification judge (advisory) → a regex/structural quality gate that hard-fails on missing fields, coverage gaps or duplicate IDs → five guardrails (PII, injection, toxicity, secrets, language) with medical-domain false-positive suppression so terms like 'syringe' or 'patient ID' don't block legitimate test cases → a seven-metric weighted evaluation where faithfulness carries the highest weight (0.25) → a human review queue.",
-      "Generation runs on deepseek-r1:14b with strict JSON via Pydantic schemas. Its <think> reasoning blocks broke every JSON parser at first — the fix was centralising the strip in one utility plus three-layer JSON extraction (strip think-blocks, strip markdown fences, extract the outermost balanced object).",
-      "Chunking is sentence-aware and token-budgeted (~220 tokens with 50-token overlap, word-level fallback for oversize sentences); context packs are budgeted to 8k tokens with tiktoken.",
-      "When a reviewer requests regeneration, the entire pipeline re-runs in a single database transaction that replaces all prior verification/quality/eval/guardrail rows — so the audit trail always reflects the current asset, never a mix of old and new.",
-      "What he'd improve next, in his own words: use a separate model as the verification judge instead of the generator model (to break error correlation), and add retrieval-level evals with ground-truth chunk sets.",
+      "Retrieval detail: BM25 sparse and BGE-M3 dense results in Qdrant are fused with reciprocal rank fusion (RRF), then re-scored by a bge-reranker-v2-m3 cross-encoder with separately calibrated accept thresholds for prose versus tables — directly improving part-number retrieval from internal specs.",
+      "Voice & orchestration: real-time streaming STT -> agent -> TTS over WebSockets with sub-second response latency; orchestrates LangGraph and LangChain workflows for voice-driven task and event creation.",
+      "Security & production hardening: role-based access controls (RBAC), audit logs for full activity traceability, local inference via Ollama (qwen2.5 family), around 100 unit tests plus red-team scripts, Nginx with TLS, a streaming loop detector, a phantom-citation stripper, and cancel-safe thread persistence.",
     ],
   },
   {
@@ -362,213 +363,159 @@ export const projects: Project[] = [
     index: "03",
     org: "GE HealthCare",
     confidential: true,
-    title: "Atlas AI",
-    tagline: "Weeks of specification writing, compressed to minutes",
+    title: "Atlas",
+    tagline: "AI-assisted document automation and section-by-section migration",
     description:
-      "Generates 50+ page DRS/SSRS/SWRS engineering specification documents from a short brief in under 10 minutes — work that previously took engineers weeks. Built on Docling parsing, bge-m3 retrieval and a critic/reviser loop.",
-    period: "2025 — present",
-    role: "Sole engineer — generation architecture, retrieval, quality loop",
-    stack: ["Docling", "bge-m3", "Critic/Reviser loop", "Python"],
+      "Automated section-by-section content migration between engineering documents — grounded in structured source parsing, accurate source-to-target section mapping, and post-transfer validation.",
+    period: "Aug. 2025 — present",
+    role: "AI Engineer — GE HealthCare",
+    stack: ["Generative AI", "Document Processing", "Document Parsing", "Validation"],
     metrics: [
-      { value: "50+", label: "pages generated per document" },
-      { value: "<10 min", label: "from brief to full draft" },
-      { value: "Weeks → minutes", label: "turnaround compression" },
+      { value: "Section-level", label: "source-to-target mapping" },
+      { value: "Parse-grounded", label: "structured source ingestion" },
+      { value: "Post-transfer", label: "automated validation step" },
     ],
     problem:
-      "DRS, SSRS and SWRS specification documents run 50+ pages of dense, cross-referenced engineering content. Writing one takes an engineer weeks, and long-document generation is exactly where LLMs fail by default — they lose coherence, contradict themselves and drift from source material.",
+      "Moving content across engineering documents manually is repetitive and error-prone — sections can land in the wrong place, lose structure, or drop critical content during transfer.",
     approach: [
-      "Used Docling to parse reference documents with structure intact — sections, tables and cross-references survive ingestion instead of flattening to text soup.",
-      "Retrieval over bge-m3 embeddings grounds every section in real source material as it's generated, section by section, so a 50-page document stays consistent instead of drifting.",
-      "A critic/reviser loop reviews each generated section against the brief and the sources, then revises before assembly — quality control built into generation, not bolted on after.",
+      "Automated section-by-section content migration between documents with an AI-assisted tool.",
+      "Grounded each migration in document parsing of the source files rather than treating documents as unstructured text.",
+      "Matched every source section to its corresponding target section so content lands in the right place.",
+      "Safeguarded output with a validation step that verifies content after mapping and transfer.",
     ],
     diagram: {
-      title: "Section-wise grounded generation with a critic in the loop",
+      title: "Parse-grounded section-by-section migration with validation",
       lanes: [
         {
-          title: "Ingest",
+          title: "Parse",
           nodes: [
-            { label: "Short brief", sub: "the ask" },
-            { label: "Docling parsing", sub: "structure-preserving" },
+            { label: "Source documents", sub: "input files" },
+            { label: "Document parsing", sub: "ground each migration" },
           ],
         },
         {
-          title: "Ground",
-          nodes: [{ label: "bge-m3 retrieval", sub: "per-section grounding" }],
+          title: "Match",
+          nodes: [
+            { label: "Section matching", sub: "align every source to target" },
+          ],
+        },
+        {
+          title: "Migrate",
+          nodes: [
+            { label: "AI-assisted transfer", sub: "section-by-section migration" },
+          ],
+        },
+        {
+          title: "Validate",
+          nodes: [
+            { label: "Validation step", sub: "verify content post-transfer" },
+          ],
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Ground migrations in document parsing",
+        body: "Parsing source files into explicit sections before running AI-assisted migration preserves document hierarchy and anchors every transfer in the real source structure.",
+      },
+      {
+        title: "Explicit source-to-target matching plus post-transfer validation",
+        body: "Mapping every source section to its target prevents misplaced content, and running a dedicated validation pass after mapping and transfer catches discrepancies before output is accepted.",
+      },
+    ],
+    outcomes: [
+      "Automated section-by-section content migration between engineering documents.",
+      "Grounded transfers in source parsing with explicit section mapping and post-transfer content validation.",
+    ],
+    agentNotes: [
+      "Atlas (Document Automation) at GE HealthCare automates section-by-section content migration between documents using an AI-assisted tool.",
+      "Workflow: grounds each migration in document parsing of the source files, matches every source section to its target so content lands in the right place, and safeguards output with a validation step that verifies content after mapping and transfer.",
+    ],
+  },
+  {
+    slug: "testmatrix-ai",
+    index: "04",
+    org: "GE HealthCare",
+    confidential: true,
+    title: "TestMatrix AI",
+    tagline: "Full-stack compliance-grade V&V test generation for medical devices",
+    description:
+      "Full-stack (React, FastAPI, database) medical-device verification tool generating cases compliant with IEC 62304 and FDA 21 CFR Part 820 — reducing hallucination risk with rule checks, a second LLM pass, and Amazon Bedrock integration before human review.",
+    period: "Aug. 2025 — present",
+    role: "Full-stack owner — React, FastAPI, database, LLM validation pipeline",
+    stack: [
+      "Python",
+      "FastAPI",
+      "React",
+      "Amazon Bedrock",
+      "IEC 62304",
+      "FDA 21 CFR Part 820",
+    ],
+    metrics: [
+      { value: "IEC 62304", label: "and FDA 21 CFR Part 820 compliant" },
+      { value: "Full stack", label: "React, FastAPI & database" },
+      { value: "Two-pass", label: "rule checks + second LLM pass" },
+    ],
+    problem:
+      "Verification & validation for medical devices requires exhaustive, precisely formatted test cases compliant with IEC 62304 and FDA 21 CFR Part 820. Naive LLM generation produces plausible-looking output with hallucinations or formatting gaps that force reviewers to fix rather than approve.",
+    approach: [
+      "Owned the full stack — React frontend, FastAPI backend, and database — of the medical-device verification tool.",
+      "Produced verification test cases compliant with IEC 62304 and FDA 21 CFR Part 820.",
+      "Reduced hallucination risk with deterministic rule checks and a second LLM verification pass before human review.",
+      "Integrating Amazon Bedrock, the approved LLM service, into the generation pipeline.",
+    ],
+    diagram: {
+      title: "Full-stack verification pipeline — rule checks & second LLM pass before human review",
+      lanes: [
+        {
+          title: "App & Input",
+          nodes: [
+            { label: "React + FastAPI + DB", sub: "full-stack verification app" },
+            { label: "Device requirements", sub: "chunked & context-budgeted" },
+          ],
         },
         {
           title: "Generate",
           nodes: [
-            { label: "Section generator", sub: "one section at a time" },
-            { label: "Critic / reviser", sub: "review → revise loop" },
+            { label: "Generation pipeline", sub: "integrating Amazon Bedrock" },
+            { label: "Compliance contract", sub: "IEC 62304 / 21 CFR Part 820" },
           ],
         },
         {
-          title: "Assemble",
-          nodes: [{ label: "50+ page document", sub: "DRS / SSRS / SWRS, <10 min" }],
+          title: "Verify",
+          nodes: [
+            { label: "Deterministic rule checks", sub: "lexical, regex & guardrails" },
+            { label: "Second LLM pass", sub: "verification before review" },
+          ],
+        },
+        {
+          title: "Review",
+          nodes: [
+            { label: "Human review queue", sub: "audit-ready test cases" },
+          ],
         },
       ],
     },
     decisions: [
       {
-        title: "Generate section-by-section, grounded per section",
-        body: "Asking a model for 50 coherent pages in one shot fails. Generating each section against its own retrieved grounding, under a shared document plan, keeps long-range consistency while staying within what models do reliably.",
+        title: "Rule checks plus a second LLM pass before human review",
+        body: "Deterministic rule checks (lexical overlap, structural schema, guardrails) catch objective failures cheaply, and a second LLM pass reviews the generated cases before they ever reach a human reviewer.",
       },
       {
-        title: "A critic model instead of human spot-checks",
-        body: "Every section is reviewed against brief and sources by a critic pass before assembly. It catches drift and contradiction at the point of generation — where it's cheap — instead of in engineering review, where it's expensive.",
+        title: "Integrating Amazon Bedrock as the approved LLM service",
+        body: "Wiring the generation pipeline into Amazon Bedrock aligns the verification tool with the organization's approved LLM service while preserving the full React, FastAPI, and database validation architecture.",
       },
     ],
     outcomes: [
-      "Full 50+ page specification drafts in under 10 minutes, from a brief that takes minutes to write.",
-      "Compressed a weeks-long engineering writing task into a same-morning task.",
+      "Delivered full-stack ownership across React, FastAPI, and database for medical-device V&V test generation.",
+      "Produced test cases compliant with IEC 62304 and FDA 21 CFR Part 820, gated by rule checks and a second LLM pass prior to human review.",
     ],
     agentNotes: [
-      "Architecture: a seven-node compiled LangGraph state graph — plan → draft all sections in parallel (asyncio.gather against local Ollama) → consistency check → hallucination check → compliance check → assemble → render to DOCX. The critic/reviser loop lives inside the drafting node: a phi4 critic scores each section on a five-axis rubric and a one-shot reviser triggers only below 3.5, which bounds worst-case cost.",
-      "Three local models with distinct jobs: qwen2.5:14b drafts with Ollama's JSON-schema structured output, phi4 judges (deliberately a different model family than the drafter, to avoid correlated scoring), and deepseek-r1 handles reasoning-heavy planning.",
-      "Requirement IDs are allocated in atomic blocks by a driver-aware allocator — an asyncio lock on SQLite, SELECT FOR UPDATE on Postgres — so parallel section drafting never produces colliding IDs. A three-layer parse defense (markdown-fence strip → Pydantic schema validation → hard intersection with the allocated-ID set) drops any hallucinated ID before it reaches the database.",
-      "Compliance is a YAML rules engine with three rule kinds (regex, presence, LLM-rubric) — 17 rules that regulatory experts can edit without a code deploy. Consistency and hallucination checks are deliberately pure Python, not LLM judges: deterministic and audit-friendly.",
-      "Cross-document traceability (design → system → software requirements) is modelled as a NetworkX directed graph and rendered live in the UI with React Flow; generated documents cite IEC 60601, IEC 62304, ISO 13485, ISO 14971 and FDA 21 CFR. Roughly 1,000 lines of pytest across the pipeline.",
-    ],
-  },
-  {
-    slug: "luna-ai",
-    index: "04",
-    org: "Personal",
-    confidential: false,
-    title: "Luna AI",
-    tagline: "A cross-platform AI companion with 500+ users",
-    description:
-      "AI companion app — chat, voice, journaling and games — unifying Gemini, Claude, Grok and OpenAI behind one interface. React Native + Expo frontend, FastAPI + PostgreSQL backend, shipped to the Play Store solo.",
-    period: "2024 — present",
-    role: "Solo — full stack, from architecture to Play Store deployment",
-    stack: ["React Native", "Expo", "FastAPI", "PostgreSQL", "Multi-provider LLM"],
-    metrics: [
-      { value: "500+", label: "users post-launch" },
-      { value: "4", label: "LLM providers behind one interface" },
-      { value: "1", label: "engineer, end to end" },
-    ],
-    problem:
-      "I wanted a real, shipped consumer AI product with actual users — not a demo. That means the unglamorous full stack: auth, persistence, provider failover, app-store review, crash-free releases.",
-    approach: [
-      "Built a unified conversational layer over Gemini, Claude, Grok and OpenAI, with conversation state and user data persisted in PostgreSQL behind a FastAPI backend.",
-      "Implemented chat, voice interaction, journaling, games and personalized companion features in React Native + Expo, sharing one codebase across platforms.",
-      "Owned the entire delivery pipeline through Play Store review and release.",
-    ],
-    diagram: {
-      title: "One interface, four model providers",
-      lanes: [
-        {
-          title: "Client",
-          nodes: [{ label: "React Native + Expo", sub: "chat · voice · journal" }],
-        },
-        {
-          title: "Backend",
-          nodes: [
-            { label: "FastAPI", sub: "auth · sessions" },
-            { label: "PostgreSQL", sub: "conversation state" },
-          ],
-        },
-        {
-          title: "Providers",
-          nodes: [
-            { label: "Unified LLM layer", sub: "Gemini · Claude · Grok · OpenAI" },
-          ],
-        },
-      ],
-    },
-    decisions: [
-      {
-        title: "Provider-agnostic by design",
-        body: "A thin abstraction over four LLM APIs meant model choice became a product decision, not a rewrite — and outages in one provider never took the app down.",
-      },
-    ],
-    outcomes: [
-      "500+ users after launch, architected, built and shipped by one person.",
-      "Live on the Play Store with persistent conversations, voice interaction and journaling.",
-    ],
-    links: [
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.luna.companion&hl=en_IN",
-      },
-    ],
-  },
-  {
-    slug: "netra-ai",
-    index: "05",
-    org: "Personal",
-    confidential: false,
-    title: "Netra AI",
-    tagline: "Bloomberg Terminal-grade trading intelligence for Indian equity markets",
-    description:
-      "Full-stack quantitative trading signal platform for NSE/NIFTY 50 — Optuna-tuned XGBoost signals, 15+ technical indicators, realistic backtesting with Indian market costs, and a Bloomberg Terminal-style dark UI built with Next.js 15 and TradingView charts.",
-    period: "2025 — present",
-    role: "Solo — architecture, ML, backend, frontend",
-    stack: ["Python", "FastAPI", "XGBoost", "Optuna", "Next.js 15", "TypeScript", "TailwindCSS", "TradingView Charts", "SQLite"],
-    metrics: [
-      { value: "15+", label: "technical indicators (RSI, MACD, Supertrend, ADX, VWAP)" },
-      { value: "50", label: "NIFTY 50 stocks tracked with live BUY/SELL/HOLD signals" },
-      { value: "Bloomberg-grade", label: "trading terminal UI with real-time candlestick charts" },
-    ],
-    problem:
-      "Indian retail traders lack a unified, ML-powered signal engine that combines quantitative modelling with professional-grade charting and realistic backtesting — most tools are either too simple or locked behind expensive subscriptions.",
-    approach: [
-      "Engineered a multi-factor composite signal engine: an Optuna-tuned XGBoost classifier (time-series cross-validation, not random split) blended with Supertrend direction, RSI zone, MACD crossover state, and volume confirmation — weights 40/20/15/15/10.",
-      "Built a quantitative backtesting engine with realistic Indian market costs: Zerodha-style ₹20/order brokerage, STT 0.025%, GST 18%, SEBI charges, and stamp duty — reporting Sharpe ratio, max drawdown, and win rate.",
-      "Designed a Bloomberg Terminal-style dark UI with TradingView Lightweight Charts for real-time candlestick rendering with BUY/SELL marker overlays, NSE option chain PCR tracking, market breadth indicators, and an AI-powered daily market brief.",
-      "Added an advanced analytics layer: anomaly detection (z-score volume spikes), AI stock screener (natural language to structured filters via GPT), smart multi-condition alert builder, sector rotation analysis, and paper trading with P and L tracking.",
-    ],
-    diagram: {
-      title: "Signal generation pipeline",
-      lanes: [
-        {
-          title: "Data",
-          nodes: [
-            { label: "yfinance + NSE", sub: "OHLCV · option chain · FII/DII" },
-          ],
-        },
-        {
-          title: "ML Engine",
-          nodes: [
-            { label: "XGBoost (Optuna-tuned)", sub: "time-series CV · per-stock models" },
-            { label: "Composite signal", sub: "XGBoost · Supertrend · RSI · MACD · Volume" },
-          ],
-        },
-        {
-          title: "API + UI",
-          nodes: [
-            { label: "FastAPI backend", sub: "REST endpoints · APScheduler" },
-            { label: "Next.js 15 dashboard", sub: "TradingView charts · Bloomberg terminal UI" },
-          ],
-        },
-      ],
-    },
-    decisions: [
-      {
-        title: "Time-series split, never random",
-        body: "Training on data before 2024, testing on 2024–2025 — a random split would leak future information into the model and produce falsely optimistic accuracy numbers.",
-      },
-      {
-        title: "Composite over pure ML",
-        body: "Blending XGBoost with rules-based signals (Supertrend, RSI, MACD) provides interpretability and a fallback when the model is uncertain — traders need to understand why a signal fired.",
-      },
-    ],
-    outcomes: [
-      "Live Bloomberg Terminal-style trading dashboard tracking 50 NIFTY stocks with real-time BUY/SELL/HOLD signals, candlestick charts, and option chain PCR.",
-      "Full backtesting engine with realistic Indian market trading costs, reporting Sharpe ratio, max drawdown, and win rate across the 2024–2025 test period.",
-      "Open-sourced on GitHub: https://github.com/kaustubh812/Netra-AI",
-    ],
-    agentNotes: [
-      "The ML pipeline uses TimeSeriesSplit for cross-validation and Optuna for Bayesian hyperparameter optimisation of XGBoost — a deliberate choice to prevent data leakage that would inflate accuracy metrics.",
-      "The composite signal weights (XGBoost 40%, Supertrend 20%, RSI 15%, MACD 15%, Volume 10%) balance ML confidence with human-interpretable rule-based confirmation.",
-      "Backtesting includes all realistic Indian market frictions: Zerodha-style ₹20/order brokerage, 0.025% STT on sell side for delivery, 18% GST on brokerage, ₹10/crore SEBI charge, and 0.015% stamp duty on buy.",
-      "The UI is Bloomberg Terminal-inspired: dark charcoal background, JetBrains Mono for numbers, dense information layout with sortable signal tables, TradingView Lightweight Charts with indicator overlays.",
-    ],
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/kaustubh812/Netra-AI",
-      },
+      "Full-stack ownership across React frontend, FastAPI backend, and database; integrating Amazon Bedrock, the approved LLM service, into the generation pipeline.",
+      "Layered defense pipeline: a deterministic lexical hallucination filter (identifier tokens in generated steps must appear in retrieved context; suppression list keeps domain verbs like verify/measure from false-positiving; 0.88 overlap threshold) -> a second LLM verification pass / two-call judge (advisory) -> a regex/structural quality gate that hard-fails on missing fields, coverage gaps or duplicate IDs -> five guardrails (PII, injection, toxicity, secrets, language) with medical-domain false-positive suppression so terms like 'syringe' or 'patient ID' don't block legitimate test cases -> a seven-metric weighted evaluation where faithfulness carries the highest weight (0.25) -> a human review queue.",
+      "Strict structured JSON output via Pydantic schemas (with centralized <think>-block stripping and three-layer JSON extraction: strip think-blocks, strip markdown fences, extract the outermost balanced object).",
+      "Chunking is sentence-aware and token-budgeted (~220 tokens with 50-token overlap, word-level fallback for oversize sentences); context packs are budgeted to 8k tokens with tiktoken.",
+      "When a reviewer requests regeneration, the entire pipeline re-runs in a single database transaction replacing prior verification/quality/eval/guardrail rows so the audit trail always reflects the current asset.",
     ],
   },
 ];
@@ -579,7 +526,7 @@ export function buildAgentContext(): string {
   const lines: string[] = [
     `# ${p.name} — ${p.role} at ${p.company}`,
     ``,
-    `Location: ${p.location} · Email: ${p.email} · LinkedIn: ${p.linkedin} · GitHub: ${p.github}`,
+    `Location: ${p.location} · Phone: ${p.phone} · Email: ${p.email} · LinkedIn: ${p.linkedin} · GitHub: ${p.github}`,
     ``,
     `## Summary`,
     p.summary,
@@ -641,4 +588,3 @@ export function buildAgentContext(): string {
   );
   return lines.join("\n");
 }
-

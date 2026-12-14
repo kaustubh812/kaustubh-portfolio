@@ -18,7 +18,7 @@ export default function About() {
               width={1275}
               height={1234}
               className="relative rounded-xl object-cover"
-              priority={false}
+              preload={false}
             />
           </Reveal>
         </div>

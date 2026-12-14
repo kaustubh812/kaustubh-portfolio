@@ -110,7 +110,7 @@ function Equalizer() {
 
 const SUGGESTIONS = [
   "Why should I hire Kaustubh?",
-  "What is Nebula AI?",
+  "What AI systems has he built at GE HealthCare?",
   "What's the hardest engineering problem he's solved?",
   "How does he stop LLMs from hallucinating?",
 ];

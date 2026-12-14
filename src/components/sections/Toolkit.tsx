@@ -10,11 +10,11 @@ const titleBySlug = Object.fromEntries(projects.map((p) => [p.slug, p.title]));
 /* each discipline gets its own hue so the wall of chips reads as a map,
    not a monochrome list */
 const TINTS: Record<string, string> = {
-  "AI / LLM": "139, 124, 255", // violet
-  "Voice AI": "103, 232, 249", // cyan
-  Backend: "255, 184, 107", // amber
-  "Frontend / Mobile": "244, 154, 193", // rose
-  "Deployment / LLMOps": "126, 231, 168", // mint
+  "Generative AI": "139, 124, 255", // violet
+  Retrieval: "103, 232, 249", // cyan
+  Evaluation: "244, 154, 193", // rose
+  "Languages & Backend": "255, 184, 107", // amber
+  Tools: "126, 231, 168", // mint
 };
 const FALLBACK_TINT = "139, 124, 255";
 
@@ -40,8 +40,7 @@ export default function Toolkit() {
         {profile.skills.map((s, gi) => {
           const tint = TINTS[s.group] ?? FALLBACK_TINT;
           const active = hover?.g === gi ? s.items[hover.i] : null;
-          const hasEvidence =
-            !!active && (("in" in active && active.in?.length) || ("note" in active && active.note));
+          const hasEvidence = !!(active?.in?.length || active?.note);
           return (
             <Reveal
               key={s.group}
@@ -94,26 +93,22 @@ export default function Toolkit() {
                   aria-live="polite"
                 >
                   <span className="text-mut">
-                    {active && "in" in active && active.in?.length
-                      ? "PROVEN IN → "
-                      : "BACKED BY → "}
+                    {active?.in?.length ? "PROVEN IN → " : "BACKED BY → "}
                   </span>
-                  {active &&
-                    "in" in active &&
-                    active.in?.map((slug, k) => (
-                      <span key={slug}>
-                        {k > 0 && <span className="text-mut"> · </span>}
-                        <Link
-                          href={`/work/${slug}`}
-                          className="text-acc2 hover:underline"
-                        >
-                          {titleBySlug[slug]}
-                        </Link>
-                      </span>
-                    ))}
-                  {active && "note" in active && active.note && (
+                  {active?.in?.map((slug, k) => (
+                    <span key={slug}>
+                      {k > 0 && <span className="text-mut"> · </span>}
+                      <Link
+                        href={`/work/${slug}`}
+                        className="text-acc2 hover:underline"
+                      >
+                        {titleBySlug[slug]}
+                      </Link>
+                    </span>
+                  ))}
+                  {active?.note && (
                     <span className="text-acc2">
-                      {"in" in active && active.in?.length ? " · " : ""}
+                      {active.in?.length ? " · " : ""}
                       {active.note}
                     </span>
                   )}

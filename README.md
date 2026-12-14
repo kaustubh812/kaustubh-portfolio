@@ -1,6 +1,6 @@
 # kaustubh-portfolio
 
-Personal portfolio of **Kaustubh Watane** — AI/LLM Engineer at GE HealthCare.
+Personal portfolio of **Kaustubh Watane** — AI Engineer at GE HealthCare.
 
 **Live: [kaustubh-portfolio-xi.vercel.app](https://kaustubh-portfolio-xi.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/kaustubh-watane-6135b41a3)
 

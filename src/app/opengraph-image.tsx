@@ -61,7 +61,7 @@ export default function OgImage() {
           }}
         >
           <div style={{ display: "flex" }}>
-            RAG · Agentic AI · Voice · Production
+            Generative AI · RAG · LangGraph · Local LLMs
           </div>
           <div style={{ display: "flex", color: "#8b7cff" }}>
             Ask my portfolio anything →

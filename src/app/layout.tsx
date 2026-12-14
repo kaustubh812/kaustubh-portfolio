@@ -27,7 +27,7 @@ const serif = Instrument_Serif({
 
 const title = `${profile.name} — ${profile.role}`;
 const description =
-  "AI/LLM Engineer at GE HealthCare. Production RAG, agentic and voice AI on regulated networks — three systems shipped solo in 10 months. This portfolio answers questions about itself.";
+  "AI Engineer at GE HealthCare building production, on-premise GenAI systems — RAG, LangGraph, local-LLM code intelligence, document automation, and compliant test generation. This portfolio answers questions about itself.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -69,12 +69,15 @@ const personJsonLd = {
     addressCountry: "IN",
   },
   knowsAbout: [
+    "Generative AI",
     "Retrieval-Augmented Generation",
-    "Agentic AI",
-    "Voice AI",
-    "LLM Engineering",
+    "LangGraph",
+    "AI Agents",
+    "Local LLMs",
+    "LLM Evaluation",
     "Python",
-    "TypeScript",
+    "FastAPI",
+    "React",
   ],
 };
 
